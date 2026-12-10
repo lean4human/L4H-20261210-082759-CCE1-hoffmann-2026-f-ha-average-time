@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082759-CCE1-hoffmann-2026-f-ha-average-time",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive odd integer, and let $X_0$ be uniformly distributed over the $2^n$ labelled binary configurations on the cyclic ring $\\mathbb{Z}/n\\mathbb{Z}$. At each microstep independently select a uniform site $i\\in\\mathbb{Z}/n\\mathbb{Z}$. In the current configuration $x$, write $(L,Z,R,Q)=(x_{i-1},x_i,x_{i+1},x_{i+2})$. Both rules simultaneously flip the bits at $i$ and $i+1$ when their respective condition holds, and otherwise leave the configuration unchanged. The activating conditions, with all indices taken cyclically, are\n$$\n\\begin{aligned}\nF&\\colon (L\\ne Z)\\lor(R\\ne Q),\\\\\nHA&\\colon (L\\ne Z)\\lor\\bigl((Z=R)\\land(R\\ne Q)\\bigr).\n\\end{aligned}\n$$\nFor each rule $A\\in\\{F,HA\\}$, let $\\tau_A$ be the first microstep time at which its evolving configuration is homogeneous (all zeros or all ones), and let $T_A(n)=\\mathbb{E}[\\tau_A]$. Is the following exact equality true for every positive odd $n$?\n$$T_F(n)=T_{HA}(n).$$",
+          "title": "Are the exact average classification times of Fatès’s F and Hoffmann’s HA equal?",
+          "value": "The simulations suggest almost indistinguishable mean times. An exact comparison of the two absorbing random dynamics clarifies whether this similarity is an identity of their expected hitting times."
+        },
+        "zh": {
+          "statement": "设 $n$ 为正奇数，初始配置 $X_0$ 在环形格点集合 $\\mathbb{Z}/n\\mathbb{Z}$ 的全部 $2^n$ 个带标号二进制配置中均匀选取。每一微时间步独立、均匀地选取一个位置 $i\\in\\mathbb{Z}/n\\mathbb{Z}$。对于当前配置 $x$，记 $(L,Z,R,Q)=(x_{i-1},x_i,x_{i+1},x_{i+2})$。两种规则均在各自触发条件成立时同时翻转位置 $i$ 和 $i+1$ 的比特，否则保持配置不变。所有下标按模 $n$ 计算，触发条件分别为\n$$\n\\begin{aligned}\nF&\\colon (L\\ne Z)\\lor(R\\ne Q),\\\\\nHA&\\colon (L\\ne Z)\\lor\\bigl((Z=R)\\land(R\\ne Q)\\bigr).\n\\end{aligned}\n$$\n对于每种规则 $A\\in\\{F,HA\\}$，令 $\\tau_A$ 为演化配置首次达到齐次配置（全零或全一）的微时间步时刻，记 $T_A(n)=\\mathbb{E}[\\tau_A]$。对每个正奇数 $n$，以下精确等式是否成立？\n$$T_F(n)=T_{HA}(n).$$",
+          "title": "Fatès 的 F 规则与 Hoffmann 的 HA 规则的精确平均分类时间是否相等？",
+          "value": "模拟得到的平均分类时间几乎相同。精确比较这两种吸收随机动力学，可以确定这种接近是否源于首次到达时间期望的恒等关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rolf Hoffmann"
+        ],
+        "locator": "§4.1, p. 8 (PDF p. 8): “Until now it is not clear whether Tavr of F and HA are exactly the same.”",
+        "path": "README.md",
+        "prior_credit": "Hoffmann poses the exact equality question after reporting close simulation results, and gives transition matrices for n = 5, 7, 9 in Tables 11 and 12. TrureTuring refutes the universal equality at n = 7 in D5.S3.StatisticalMechanics.CellularAutomata.HoffmannAverageTimeRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed evidence identifies the exact means as 146363/5120 for F and 9163/320 for HA.",
+        "revision": "bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
+        "sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a"
+      },
+      "state": "preparing",
+      "target_digest": "98c375bbbb2e1b04163a609a699519a6ec673b14360b9a3bb620fe40daf6f2da"
+    }
+  }
 }
