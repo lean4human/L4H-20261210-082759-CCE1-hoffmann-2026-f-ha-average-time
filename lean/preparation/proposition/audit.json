@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-cell ring contributes two constant configurations. At every size the initial sum includes both constant configurations with their ordinary weights.",
+      "clause": "initial_distribution",
+      "conclusion": "Each configuration contributes the same weight to the survival probability at a fixed time, as required by the uniform initial distribution.",
+      "definitions": "A function from the cyclic index type to the Booleans is a labelled binary configuration. The denominator counts all assignments of the two possible bits.",
+      "dependencies": "The finite function-type enumeration and real-valued division implement the initial uniform average.",
+      "hypotheses": "The statement requires a positive odd size. Nonzero natural size is an instance argument, and oddness is the hypothesis of the final proposition.",
+      "nonvacuity": "On a seven-cell ring the sum includes nonhomogeneous initial words and counts every labelled assignment with weight one over one hundred twenty-eight.",
+      "quantifiers": "For each permitted size, the initial average ranges over every Boolean assignment to the labelled sites.",
+      "scope_and_credit": "Sections one and two give Hoffmann’s cyclic binary domain. Section four, page eight, specifies uniform random initial configurations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the observable is returned directly. At size one the sum has one term and the unique site is selected with probability one.",
+      "clause": "site_sampling",
+      "conclusion": "The recursion computes the expected observable after the specified number of site selections. Inactive selections contribute the unchanged configuration with their usual weight.",
+      "definitions": "The advance operator assigns weight one over the ring size to each site and evaluates the remaining time evolution at the updated configuration.",
+      "dependencies": "The site average is a rational finite sum. Natural-number recursion encodes repeated independent sampling of this transition.",
+      "hypotheses": "The positive ring size makes the uniform site choice well-defined. The recursion uses the same uniform distribution at each step, independent of prior choices.",
+      "nonvacuity": "On rings with distinct sites the finite sum represents genuinely different selections. Several selections can produce the same next state.",
+      "quantifiers": "For every current configuration, the next choice ranges over every site. The recursion repeats that average once for each microstep.",
+      "scope_and_credit": "Section two describes one uniformly chosen pair per microstep. Section seven distinguishes micro-time steps from successful updates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If cyclic positions coincide on a short ring, the rules still read the specified cyclic offsets. At size one both inequalities fail before the write branch.",
+      "clause": "local_updates",
+      "conclusion": "On activation the rule complements both central bits simultaneously and leaves other sites fixed. If the condition fails the whole configuration is kept.",
+      "definitions": "The four inputs come from the old configuration at the cyclic offsets minus one through plus two. The output function reads that same old configuration at both updated sites.",
+      "dependencies": "Boolean comparisons and connectives express the triggers, and finite index addition and subtraction express cyclic offsets.",
+      "hypotheses": "The flag for F allows either outer inequality. The flag for HA requires equality of the central bits when the right-hand inequality is the activating branch.",
+      "nonvacuity": "On larger rings the right outer inequality with unequal central bits and equal left bits triggers F alone, so the two triggers make different transition choices.",
+      "quantifiers": "At each size, the update is defined for either rule, every current configuration, each selected site, and every output site.",
+      "scope_and_credit": "Section two, page two, specifies Fatès’s F and the pair flip. Section three, subsection four, page six, gives Hoffmann’s HA condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A homogeneous start gives zero already at time zero, and all later survival probabilities are zero. Infinite first hitting times are allowed in the extended mean.",
+      "clause": "first_hitting_time",
+      "conclusion": "At each time the evolved live indicator gives the probability that the first time of homogeneity lies strictly after that time.",
+      "definitions": "The live indicator equals one on a nonhomogeneous configuration and zero on a homogeneous configuration. The two constant Boolean words are all zero and all one.",
+      "dependencies": "The live indicator is iterated by the rational transition average to form survival. The Boolean state type makes the constant words exactly the two named in the source.",
+      "hypotheses": "Both triggers fail when the bits are all equal. This makes homogeneity absorbing, as required to use the live indicator at a single time.",
+      "nonvacuity": "The live indicator is one on a word with both bits present, so the definition distinguishes such starts from the two absorbing words.",
+      "quantifiers": "Either rule and any starting configuration are allowed. Being homogeneous means all sites agree with the bit at site zero.",
+      "scope_and_credit": "Hoffmann names the all-zero and all-one classification states in section one. The target measures first arrival at either state, as in the performance comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant initial words contribute zero. A positive probability of never hitting a constant word is represented by an infinite extended sum.",
+      "clause": "tail_sum",
+      "conclusion": "Summing the averaged survival terms gives the unconditional extended expectation of the first hitting time, with the term at time zero included.",
+      "definitions": "Because homogeneity is absorbing, the probability of a nonhomogeneous configuration at a given time is the probability that the first hitting time exceeds that time.",
+      "dependencies": "The target casts rational survival values into the reals, forms the initial average there, and uses the extended nonnegative real infinite sum.",
+      "hypotheses": "Each site selection counts as one microstep. The ordinary tail-sum identity for a nonnegative integer-valued time also permits an infinite hitting time.",
+      "nonvacuity": "A nonhomogeneous starting word contributes its full initial weight at time zero, even if a single selection can already lead to homogeneity.",
+      "quantifiers": "The outer sum ranges over all natural microstep times, and each term averages over all labelled starting configurations under the chosen rule.",
+      "scope_and_credit": "This is a tail-sum formulation of Hoffmann’s mean in section four, page eight. The appendix’s finite matrices are background for the rules and time scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-cell instance has equal mean zero. The domain also includes all larger positive odd sizes without an imposed upper cutoff.",
+      "clause": "universal_equality",
+      "conclusion": "The positive statement is exact equality for every permitted size. Showing unequal expected times at even one permitted size proves its negation.",
+      "definitions": "The left member is the extended mean for F under the false flag. The right member is the extended mean for HA under the true flag.",
+      "dependencies": "The equality uses the target’s own extended-time definition. The Trureturing disproof imports the corresponding fixed statement separately.",
+      "hypotheses": "Both sides use the same uniform initial distribution, time unit, and site selection law on the same odd ring.",
+      "nonvacuity": "The pinned theorem applies the universal statement at size seven and reduces it to equality of two distinct exact finite means.",
+      "quantifiers": "The target is universally quantified over natural ring sizes, with a nonzero instance and an oddness hypothesis.",
+      "scope_and_credit": "Hoffmann poses this exact question in section four, subsection one, page eight. The same paragraph separately asks for the cubic bounds for HB and HC.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "480aafb461b6330aacac4801954f1b9285946498aaaa1feeed5686559b20b293",
+  "repository": "lean4human/L4H-20261210-082759-CCE1-hoffmann-2026-f-ha-average-time",
+  "reviewer_operation": "site-review-M2d7Os1eMtQKHoJQ_Aj3VrdYFKVa0PKiEkQ7eIeA5zc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version of Hoffmann’s paper gives the odd binary ring in section one and the cyclic indexing, pair update and uniform site selection in section two. Subsection four of section three gives the HA trigger. The performance section defines the initial average and microstep unit, and its first subsection poses the exact F and HA equality question. The six clauses cover each of these premises and the complete equality. The finite matrices and simulations supply context, while the pinned Trureturing disproof addresses the universal statement through a seven-cell instance.",
+  "source_digest": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a",
+  "target_id": "proposition"
+}

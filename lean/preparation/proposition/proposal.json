@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive odd integer, and let $X_0$ be uniformly distributed over the $2^n$ labelled binary configurations on the cyclic ring $\\mathbb{Z}/n\\mathbb{Z}$.",
+      "id": "initial_distribution",
+      "lean_fragment": "noncomputable def hoffmannClassificationTime (n : ℕ) [NeZero n] (ha : Bool) : ℝ≥0∞ :=\n  ∑' t : ℕ, ENNReal.ofReal ((∑ x : Fin n → Bool, (hoffmannSurvival ha t x : ℝ)) / (2 : ℝ)^n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each microstep independently select a uniform site $i\\in\\mathbb{Z}/n\\mathbb{Z}$.",
+      "id": "site_sampling",
+      "lean_fragment": "private def hoffmannAdvance {n : ℕ} [NeZero n] (ha : Bool) (f : (Fin n → Bool) → ℚ)\n    (x : Fin n → Bool) : ℚ :=\n  (∑ i : Fin n, f (hoffmannStep ha x i)) / n\n\nprivate def hoffmannEvolve {n : ℕ} [NeZero n] (ha : Bool) (f : (Fin n → Bool) → ℚ) :\n    ℕ → (Fin n → Bool) → ℚ\n  | 0 => f\n  | t + 1 => hoffmannAdvance ha (hoffmannEvolve ha f t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the current configuration $x$, write $(L,Z,R,Q)=(x_{i-1},x_i,x_{i+1},x_{i+2})$. Both rules simultaneously flip the bits at $i$ and $i+1$ when their respective condition holds, and otherwise leave the configuration unchanged. The activating conditions, with all indices taken cyclically, are\n$$\n\\begin{aligned}\nF&\\colon (L\\ne Z)\\lor(R\\ne Q),\\\\\nHA&\\colon (L\\ne Z)\\lor\\bigl((Z=R)\\land(R\\ne Q)\\bigr).\n\\end{aligned}\n$$",
+      "id": "local_updates",
+      "lean_fragment": "def hoffmannStep {n : ℕ} [NeZero n] (ha : Bool) (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n  fun j =>\n    if (x (i - 1) != x i) ||\n        ((x (i + 1) != x (i + 2)) && (!ha || (x i == x (i + 1)))) then\n      if j = i ∨ j = i + 1 then !x j else x j\n    else x j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each rule $A\\in\\{F,HA\\}$, let $\\tau_A$ be the first microstep time at which its evolving configuration is homogeneous (all zeros or all ones), and let $T_A(n)=\\mathbb{E}[\\tau_A]$.",
+      "id": "first_hitting_time",
+      "lean_fragment": "private def hoffmannLive {n : ℕ} [NeZero n] (x : Fin n → Bool) : ℚ :=\n  if ∀ i, x i = x 0 then 0 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial configuration is counted with its labelled positions. Every microstep counts, including selections that do not change the configuration. The first hitting time is zero for a homogeneous initial state and is allowed to be infinite if homogeneity is never reached. Homogeneous states are absorbing for both rules. Thus the extended nonnegative expectation has the tail-sum expression $T_A(n)=\\sum_{t=0}^{\\infty}\\Pr(\\tau_A>t)$, including the term at $t=0$. The universal equality is the proposition to prove or disprove.",
+      "id": "tail_sum",
+      "lean_fragment": "def hoffmannSurvival {n : ℕ} [NeZero n] (ha : Bool) (t : ℕ) (x : Fin n → Bool) : ℚ :=\n  hoffmannEvolve ha hoffmannLive t x\n\nnoncomputable def hoffmannClassificationTime (n : ℕ) [NeZero n] (ha : Bool) : ℝ≥0∞ :=\n  ∑' t : ℕ, ENNReal.ofReal ((∑ x : Fin n → Bool, (hoffmannSurvival ha t x : ℝ)) / (2 : ℝ)^n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following exact equality true for every positive odd $n$?\n$$T_F(n)=T_{HA}(n).$$",
+      "id": "universal_equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n], Odd n → hoffmannClassificationTime n false = hoffmannClassificationTime n true",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
+  "reading": {
+    "en": {
+      "contribution": "The target starts from every labelled binary configuration with equal probability. It averages over uniformly chosen sites at each microstep and sums the probabilities of still being nonhomogeneous, then asks whether the two resulting expectations agree for every positive odd ring size.",
+      "credit": "Rolf Hoffmann posed the equality question in subsection one of section four, on page eight. Nazim Fatès introduced rule F, and Hoffmann defined rule HA. Trureturing supplied the formal disproof by exhibiting different exact mean times for the two rules on a ring of seven cells.",
+      "motivation": "Hoffmann’s simulations put the two average classification times very close together. The question asks whether the expected number of microsteps to reach a homogeneous state is exactly equal for the two rules on every odd ring.",
+      "statement": "Let $n$ be a positive odd integer, and let $X_0$ be uniformly distributed over the $2^n$ labelled binary configurations on the cyclic ring $\\mathbb{Z}/n\\mathbb{Z}$. At each microstep independently select a uniform site $i\\in\\mathbb{Z}/n\\mathbb{Z}$. In the current configuration $x$, write $(L,Z,R,Q)=(x_{i-1},x_i,x_{i+1},x_{i+2})$. Both rules simultaneously flip the bits at $i$ and $i+1$ when their respective condition holds, and otherwise leave the configuration unchanged. The activating conditions, with all indices taken cyclically, are\n$$\n\\begin{aligned}\nF&\\colon (L\\ne Z)\\lor(R\\ne Q),\\\\\nHA&\\colon (L\\ne Z)\\lor\\bigl((Z=R)\\land(R\\ne Q)\\bigr).\n\\end{aligned}\n$$\nFor each rule $A\\in\\{F,HA\\}$, let $\\tau_A$ be the first microstep time at which its evolving configuration is homogeneous (all zeros or all ones), and let $T_A(n)=\\mathbb{E}[\\tau_A]$. Is the following exact equality true for every positive odd $n$?\n$$T_F(n)=T_{HA}(n).$$",
+      "title": "Are the exact average classification times of Fatès’s F and Hoffmann’s HA equal?"
+    },
+    "zh": {
+      "contribution": "目标均匀计入全部带标号的二进制初始配置，并在每个微时间步对独立均匀选取的位置取平均。将各时刻仍未达到齐次状态的概率相加后，比较两条规则在每个正奇数环长下所得的期望。",
+      "credit": "罗尔夫·霍夫曼在论文第八页第四节第一小节提出等式问题。规则 F 由纳齐姆·法泰斯提出，规则 HA 由霍夫曼定义。Trureturing 提供了形式化否证，指出两种规则在七格环上的精确平均时间不同。",
+      "motivation": "霍夫曼的模拟显示两种规则的平均分类时间非常接近。原问题询问，在每个正奇数大小的环上，两种规则达到齐次状态所需微时间步数的期望是否精确相等。",
+      "statement": "设 $n$ 为正奇数，初始配置 $X_0$ 在环形格点集合 $\\mathbb{Z}/n\\mathbb{Z}$ 的全部 $2^n$ 个带标号二进制配置中均匀选取。每一微时间步独立、均匀地选取一个位置 $i\\in\\mathbb{Z}/n\\mathbb{Z}$。对于当前配置 $x$，记 $(L,Z,R,Q)=(x_{i-1},x_i,x_{i+1},x_{i+2})$。两种规则均在各自触发条件成立时同时翻转位置 $i$ 和 $i+1$ 的比特，否则保持配置不变。所有下标按模 $n$ 计算，触发条件分别为\n$$\n\\begin{aligned}\nF&\\colon (L\\ne Z)\\lor(R\\ne Q),\\\\\nHA&\\colon (L\\ne Z)\\lor\\bigl((Z=R)\\land(R\\ne Q)\\bigr).\n\\end{aligned}\n$$\n对于每种规则 $A\\in\\{F,HA\\}$，令 $\\tau_A$ 为演化配置首次达到齐次配置（全零或全一）的微时间步时刻，记 $T_A(n)=\\mathbb{E}[\\tau_A]$。对每个正奇数 $n$，以下精确等式是否成立？\n$$T_F(n)=T_{HA}(n).$$",
+      "title": "Fatès 的 F 规则与 Hoffmann 的 HA 规则的精确平均分类时间是否相等？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082759-CCE1-hoffmann-2026-f-ha-average-time",
+  "review_scope": {
+    "boundary_cases": "Size one is permitted by the odd cyclic domain. Both possible configurations are already homogeneous and contribute zero. Every trajectory that starts homogeneous has hitting time zero. A trajectory that stays nonhomogeneous forever has infinite hitting time.",
+    "correspondence": {
+      "conclusion": "For every positive odd number of cells, the mean hitting times for F and HA are equal. The registered proposition states the equality whose truth is asked about, so either direction of resolution can be submitted.",
+      "correspondence": "Finite cyclic indexing models the neighbours. A Boolean flag selects the original trigger for each rule. Iterated averaging of the nonhomogeneity indicator gives the survival probability, and the extended nonnegative time sum gives the expected first hitting time.",
+      "definitions": "The four entries are consecutive cyclic bits. A chosen site sets the left member of the central pair, and the condition determines whether both central bits are complemented. The average classification time is the expected number of microsteps to first reach a constant configuration.",
+      "hypotheses": "The ring contains a positive odd number of labelled cells. Initial bits are sampled uniformly as a full configuration. Each microstep chooses a site independently and uniformly, and every choice is counted.",
+      "reviewer": "site-review-M2d7Os1eMtQKHoJQ_Aj3VrdYFKVa0PKiEkQ7eIeA5zc",
+      "scope": "The question concerns exact means under uniform random starts in microsteps at every permitted size. The maximum over starting configurations and the asymptotic bounds for HB and HC are separate quantities treated elsewhere in the paper.",
+      "source_statement": "On page eight of the first arXiv version, Hoffmann asks whether the average classification times of F and HA are exactly the same. Sections one and two set the odd cyclic domain, and the performance section specifies the uniform initial measure."
+    },
+    "dependencies": "The target uses Mathlib for finite cyclic indices, finite averages, and the extended nonnegative sum. Its rule and time definitions are local. The pinned Trureturing theorem is cited separately as a complete disproof.",
+    "domains": "The size is a nonzero natural number satisfying oddness. Configurations are all Boolean functions on the finite cyclic set of sites, and the expectation takes extended nonnegative values.",
+    "nonvacuity": "The domain includes ring sizes with nonhomogeneous configurations. On seven cells the two exact means differ, providing an instance that decides the claimed universal equality.",
+    "preparer": "site-publication-bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
+    "reviewer": "site-review-M2d7Os1eMtQKHoJQ_Aj3VrdYFKVa0PKiEkQ7eIeA5zc",
+    "source_sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a",
+    "target_digest": "98c375bbbb2e1b04163a609a699519a6ec673b14360b9a3bb620fe40daf6f2da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rolf Hoffmann"
+    ],
+    "locator": "§4.1, p. 8 (PDF p. 8): “Until now it is not clear whether Tavr of F and HA are exactly the same.”",
+    "path": "README.md",
+    "prior_credit": "Hoffmann poses the exact equality question after reporting close simulation results, and gives transition matrices for n = 5, 7, 9 in Tables 11 and 12. TrureTuring refutes the universal equality at n = 7 in D5.S3.StatisticalMechanics.CellularAutomata.HoffmannAverageTimeRefutation.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed evidence identifies the exact means as 146363/5120 for F and 9163/320 for HA.",
+    "revision": "bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
+    "sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a"
+  },
+  "source_digest": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a",
+  "sources": {
+    "README.md": {
+      "sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Basic\nimport Mathlib.Data.Rat.Cast.Order\nimport Mathlib.Topology.Algebra.InfiniteSum.Real\nimport Mathlib.Topology.Algebra.InfiniteSum.ENNReal\nimport Mathlib.Analysis.SpecificLimits.Basic\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Ring\n\nopen Finset Filter\nopen scoped BigOperators ENNReal Topology\n\ndef hoffmannStep {n : ℕ} [NeZero n] (ha : Bool) (x : Fin n → Bool) (i : Fin n) : Fin n → Bool :=\n  fun j =>\n    if (x (i - 1) != x i) ||\n        ((x (i + 1) != x (i + 2)) && (!ha || (x i == x (i + 1)))) then\n      if j = i ∨ j = i + 1 then !x j else x j\n    else x j\n\nprivate def hoffmannLive {n : ℕ} [NeZero n] (x : Fin n → Bool) : ℚ :=\n  if ∀ i, x i = x 0 then 0 else 1\n\nprivate def hoffmannAdvance {n : ℕ} [NeZero n] (ha : Bool) (f : (Fin n → Bool) → ℚ)\n    (x : Fin n → Bool) : ℚ :=\n  (∑ i : Fin n, f (hoffmannStep ha x i)) / n\n\nprivate def hoffmannEvolve {n : ℕ} [NeZero n] (ha : Bool) (f : (Fin n → Bool) → ℚ) :\n    ℕ → (Fin n → Bool) → ℚ\n  | 0 => f\n  | t + 1 => hoffmannAdvance ha (hoffmannEvolve ha f t)\n\ndef hoffmannSurvival {n : ℕ} [NeZero n] (ha : Bool) (t : ℕ) (x : Fin n → Bool) : ℚ :=\n  hoffmannEvolve ha hoffmannLive t x\n\nnoncomputable def hoffmannClassificationTime (n : ℕ) [NeZero n] (ha : Bool) : ℝ≥0∞ :=\n  ∑' t : ℕ, ENNReal.ofReal ((∑ x : Fin n → Bool, (hoffmannSurvival ha t x : ℝ)) / (2 : ℝ)^n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n], Odd n → hoffmannClassificationTime n false = hoffmannClassificationTime n true\n",
+    "state": "preparing",
+    "target_digest": "98c375bbbb2e1b04163a609a699519a6ec673b14360b9a3bb620fe40daf6f2da"
+  },
+  "target_id": "proposition"
+}
