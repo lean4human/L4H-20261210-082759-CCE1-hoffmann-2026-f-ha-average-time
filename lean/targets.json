@@ -24,6 +24,30 @@
           "value": "模拟得到的平均分类时间几乎相同。精确比较这两种吸收随机动力学，可以确定这种接近是否源于首次到达时间期望的恒等关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Size one is permitted by the odd cyclic domain. Both possible configurations are already homogeneous and contribute zero. Every trajectory that starts homogeneous has hitting time zero. A trajectory that stays nonhomogeneous forever has infinite hitting time.",
+        "correspondence": {
+          "conclusion": "For every positive odd number of cells, the mean hitting times for F and HA are equal. The registered proposition states the equality whose truth is asked about, so either direction of resolution can be submitted.",
+          "correspondence": "Finite cyclic indexing models the neighbours. A Boolean flag selects the original trigger for each rule. Iterated averaging of the nonhomogeneity indicator gives the survival probability, and the extended nonnegative time sum gives the expected first hitting time.",
+          "definitions": "The four entries are consecutive cyclic bits. A chosen site sets the left member of the central pair, and the condition determines whether both central bits are complemented. The average classification time is the expected number of microsteps to first reach a constant configuration.",
+          "hypotheses": "The ring contains a positive odd number of labelled cells. Initial bits are sampled uniformly as a full configuration. Each microstep chooses a site independently and uniformly, and every choice is counted.",
+          "reviewer": "site-review-M2d7Os1eMtQKHoJQ_Aj3VrdYFKVa0PKiEkQ7eIeA5zc",
+          "scope": "The question concerns exact means under uniform random starts in microsteps at every permitted size. The maximum over starting configurations and the asymptotic bounds for HB and HC are separate quantities treated elsewhere in the paper.",
+          "source_statement": "On page eight of the first arXiv version, Hoffmann asks whether the average classification times of F and HA are exactly the same. Sections one and two set the odd cyclic domain, and the performance section specifies the uniform initial measure."
+        },
+        "dependencies": "The target uses Mathlib for finite cyclic indices, finite averages, and the extended nonnegative sum. Its rule and time definitions are local. The pinned Trureturing theorem is cited separately as a complete disproof.",
+        "domains": "The size is a nonzero natural number satisfying oddness. Configurations are all Boolean functions on the finite cyclic set of sites, and the expectation takes extended nonnegative values.",
+        "evidence": {
+          "audit_sha256": "60482c33356d102d3b05fd63f50fdc97e4fc9ba966fa6957261bbc7cad3ebeac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "480aafb461b6330aacac4801954f1b9285946498aaaa1feeed5686559b20b293"
+        },
+        "nonvacuity": "The domain includes ring sizes with nonhomogeneous configurations. On seven cells the two exact means differ, providing an instance that decides the claimed universal equality.",
+        "preparer": "site-publication-bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
+        "reviewer": "site-review-M2d7Os1eMtQKHoJQ_Aj3VrdYFKVa0PKiEkQ7eIeA5zc",
+        "source_sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a",
+        "target_digest": "98c375bbbb2e1b04163a609a699519a6ec673b14360b9a3bb620fe40daf6f2da"
+      },
       "source": {
         "authors": [
           "Rolf Hoffmann"
@@ -34,7 +58,7 @@
         "revision": "bb80b0a0cb2b3a8ca9b9df25bcc3d2dcd106d048",
         "sha256": "f55807f121654081ce0d8df45a71f5edd1a38c7a6253bbac146ffbeb27bfc25a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98c375bbbb2e1b04163a609a699519a6ec673b14360b9a3bb620fe40daf6f2da"
     }
   }
